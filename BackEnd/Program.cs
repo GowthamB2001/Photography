@@ -169,7 +169,7 @@ async Task SendEmailNotificationsAsync(InquiryRecord rec)
 
                 Gowtham will reply personally within 24 hours.
                 WhatsApp: https://wa.me/916383554476
-                Instagram: https://www.instagram.com/gc_clickz/
+                Instagram: https://www.instagram.com/gc_clickz_/
 
                 Warm regards,
                 Gowtham Candy Photography
