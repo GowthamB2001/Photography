@@ -940,19 +940,34 @@ export default function App() {
               <a href="#gallery" className="magnetic">ARCHIVE</a>
               <a href="#experience" className="magnetic">STORY</a>
             </div>
-            <a
-              href="https://wa.me/916383554476?text=Hi%20Gowtham%20Candy%20Photography%2C%20I%20would%20like%20to%20enquire%20about%20a%20shoot!"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whatsapp-pill magnetic"
-              data-cursor="CHAT"
-              aria-label="Message Gowtham Candy Photography on WhatsApp"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.57.82 1.99.89 2.13.07.14.12.31.02.5-.09.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.02 1.27 2.31 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
-              </svg>
-              <span>WhatsApp · +91 63835 54476</span>
-            </a>
+              <a
+                href="https://wa.me/916383554476?text=Hi%20Gowtham%20Candy%20Photography%2C%20I%20would%20like%20to%20enquire%20about%20a%20shoot!"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whatsapp-pill magnetic"
+                data-cursor="CHAT"
+                aria-label="Message Gowtham Candy Photography on WhatsApp"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.57.82 1.99.89 2.13.07.14.12.31.02.5-.09.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.02 1.27 2.31 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+                </svg>
+                <span>WhatsApp · +91 63835 54476</span>
+              </a>
+              <a
+                href="https://www.instagram.com/gc_clickz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="instagram-pill magnetic"
+                data-cursor="FOLLOW"
+                aria-label="Follow @gc_clickz on Instagram"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>@gc_clickz</span>
+              </a>
           </div>
         </div>
         <div className="footer-bottom mono-tag">
@@ -1014,7 +1029,7 @@ export default function App() {
                   <input
                     type="text"
                     required
-                    placeholder="Arjun Menon"
+                    placeholder="Gowtham Candy"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                   />
@@ -1024,7 +1039,7 @@ export default function App() {
                   <input
                     type="email"
                     required
-                    placeholder="arjun@example.com"
+                    placeholder="gowthambabu1080@gmail.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                   />

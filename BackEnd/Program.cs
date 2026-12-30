@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -49,17 +51,73 @@ var jsonOptions = new JsonSerializerOptions { WriteIndented = true, PropertyNami
 var emailRegex = new Regex(@"^[^\s@]+@[^\s@]+\.[^\s@]+$", RegexOptions.Compiled);
 var adminToken = Environment.GetEnvironmentVariable("ADMIN_TOKEN") ?? string.Empty;
 var notifyEmail = Environment.GetEnvironmentVariable("NOTIFY_EMAIL") ?? "gowthambabu1080@gmail.com";
+var resendApiKey = (Environment.GetEnvironmentVariable("RESEND_API_KEY") ?? string.Empty).Trim();
 var smtpHost = Environment.GetEnvironmentVariable("SMTP_HOST") ?? "smtp.gmail.com";
 var smtpPort = int.TryParse(Environment.GetEnvironmentVariable("SMTP_PORT"), out var parsedPort) ? parsedPort : 587;
 var smtpUser = Environment.GetEnvironmentVariable("SMTP_USER") ?? notifyEmail;
-var smtpPass = Environment.GetEnvironmentVariable("SMTP_PASS") ?? string.Empty;
+var smtpPass = (Environment.GetEnvironmentVariable("SMTP_PASS") ?? string.Empty).Replace(" ", "").Trim();
+var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
 
-async Task<bool> SendEmailNotificationsAsync(InquiryRecord rec)
+async Task SendEmailViaResendAsync(InquiryRecord rec)
 {
+    var ownerText = $"""
+        New booking enquiry received on Gowtham Candy Photography!
+
+        Reference ID   : {rec.Id}
+        Name           : {rec.Name}
+        Email          : {rec.Email}
+        Session Type   : {rec.Type}
+        Preferred Date : {(string.IsNullOrWhiteSpace(rec.Date) ? "Not specified" : rec.Date)}
+
+        Vision & Notes:
+        {(string.IsNullOrWhiteSpace(rec.Notes) ? "None provided" : rec.Notes)}
+
+        Submitted At   : {rec.CreatedAt}
+        """;
+
+    using var req = new HttpRequestMessage(HttpMethod.Post, "https://api.resend.com/emails");
+    req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", resendApiKey);
+    req.Content = JsonContent.Create(new
+    {
+        from = "Gowtham Candy Photography <onboarding@resend.dev>",
+        to = new[] { notifyEmail },
+        reply_to = rec.Email,
+        subject = $"New Shoot Enquiry [{rec.Id}] — {rec.Name} ({rec.Type})",
+        text = ownerText
+    });
+
+    var resp = await httpClient.SendAsync(req);
+    if (!resp.IsSuccessStatusCode)
+    {
+        var errBody = await resp.Content.ReadAsStringAsync();
+        app.Logger.LogWarning("[RESEND FAILED] {Status}: {Body}", (int)resp.StatusCode, errBody);
+        return;
+    }
+
+    app.Logger.LogInformation("[RESEND SENT] Owner ({NotifyEmail}) notified for {RefId}.", notifyEmail, rec.Id);
+}
+
+async Task SendEmailNotificationsAsync(InquiryRecord rec)
+{
+    // 1) Preferred on Render Free Tier: HTTPS Resend API (port 443 is never blocked)
+    if (!string.IsNullOrWhiteSpace(resendApiKey))
+    {
+        try
+        {
+            await SendEmailViaResendAsync(rec);
+            return;
+        }
+        catch (Exception ex)
+        {
+            app.Logger.LogWarning(ex, "[RESEND ERROR] Failed sending via Resend for {RefId}.", rec.Id);
+        }
+    }
+
+    // 2) Fallback: Gmail SMTP (works locally or on hosts allowing outbound port 587)
     if (string.IsNullOrWhiteSpace(smtpPass))
     {
-        app.Logger.LogInformation("[EMAIL SKIPPED] Set SMTP_PASS (Gmail App Password) to email {NotifyEmail} automatically.", notifyEmail);
-        return false;
+        app.Logger.LogInformation("[EMAIL SKIPPED] Configure RESEND_API_KEY (recommended on Render Free) or SMTP_PASS.");
+        return;
     }
 
     try
@@ -68,10 +126,9 @@ async Task<bool> SendEmailNotificationsAsync(InquiryRecord rec)
         {
             EnableSsl = true,
             Credentials = new NetworkCredential(smtpUser, smtpPass),
-            Timeout = 10000
+            Timeout = 5000
         };
 
-        // 1) Notification email to Gowtham
         using var ownerMsg = new MailMessage
         {
             From = new MailAddress(smtpUser, "Gowtham Candy Photography"),
@@ -79,16 +136,16 @@ async Task<bool> SendEmailNotificationsAsync(InquiryRecord rec)
             Body = $"""
                 New booking enquiry received on Gowtham Candy Photography!
 
-                Reference ID : {rec.Id}
-                Name         : {rec.Name}
-                Email        : {rec.Email}
-                Session Type : {rec.Type}
-                Preferred Date: {(string.IsNullOrWhiteSpace(rec.Date) ? "Not specified" : rec.Date)}
+                Reference ID   : {rec.Id}
+                Name           : {rec.Name}
+                Email          : {rec.Email}
+                Session Type   : {rec.Type}
+                Preferred Date : {(string.IsNullOrWhiteSpace(rec.Date) ? "Not specified" : rec.Date)}
 
                 Vision & Notes:
                 {(string.IsNullOrWhiteSpace(rec.Notes) ? "None provided" : rec.Notes)}
 
-                Submitted At : {rec.CreatedAt}
+                Submitted At   : {rec.CreatedAt}
                 """,
             IsBodyHtml = false
         };
@@ -96,7 +153,6 @@ async Task<bool> SendEmailNotificationsAsync(InquiryRecord rec)
         ownerMsg.ReplyToList.Add(new MailAddress(rec.Email, rec.Name));
         await client.SendMailAsync(ownerMsg);
 
-        // 2) Confirmation email to the customer
         using var clientMsg = new MailMessage
         {
             From = new MailAddress(smtpUser, "Gowtham Candy Photography"),
@@ -112,7 +168,8 @@ async Task<bool> SendEmailNotificationsAsync(InquiryRecord rec)
                 - Preferred Date: {(string.IsNullOrWhiteSpace(rec.Date) ? "To be discussed" : rec.Date)}
 
                 Gowtham will reply personally within 24 hours.
-                For urgent inquiries, message directly on WhatsApp: https://wa.me/916383554476
+                WhatsApp: https://wa.me/916383554476
+                Instagram: https://www.instagram.com/gc_clickz/
 
                 Warm regards,
                 Gowtham Candy Photography
@@ -123,15 +180,22 @@ async Task<bool> SendEmailNotificationsAsync(InquiryRecord rec)
         clientMsg.To.Add(rec.Email);
         await client.SendMailAsync(clientMsg);
 
-        app.Logger.LogInformation("[EMAIL SENT] Owner ({NotifyEmail}) & Customer ({CustomerEmail}) notified for {RefId}.", notifyEmail, rec.Email, rec.Id);
-        return true;
+        app.Logger.LogInformation("[SMTP SENT] Owner ({NotifyEmail}) & Customer ({CustomerEmail}) notified for {RefId}.", notifyEmail, rec.Email, rec.Id);
     }
     catch (Exception ex)
     {
-        app.Logger.LogWarning(ex, "[EMAIL FAILED] Could not send email notification for {RefId}.", rec.Id);
-        return false;
+        app.Logger.LogWarning(ex, "[SMTP FAILED] Note: Render Free Tier blocks outbound port 587 — set RESEND_API_KEY instead for {RefId}.", rec.Id);
     }
 }
+
+// Safe email configuration status check (never exposes secrets)
+app.MapGet("/api/email-status", () => Results.Ok(new
+{
+    ok = true,
+    notifyEmail,
+    resendConfigured = !string.IsNullOrWhiteSpace(resendApiKey),
+    smtpPassConfigured = !string.IsNullOrWhiteSpace(smtpPass)
+}));
 
 // Health Check
 app.MapGet("/api/health", () => Results.Ok(new
@@ -185,17 +249,15 @@ app.MapPost("/api/inquiries", async (InquiryRequest request) =>
 
     app.Logger.LogInformation("[NEW INQUIRY] {RefId} — {Name} ({Type})", record.Id, record.Name, record.Type);
 
-    var emailSent = await SendEmailNotificationsAsync(record);
+    // Fire email dispatch in background so the UI responds immediately (<100ms)
+    _ = Task.Run(() => SendEmailNotificationsAsync(record));
 
     return Results.Created($"/api/inquiries/{record.Id}", new
     {
         ok = true,
         id = record.Id,
-        emailSent,
         notifyEmail,
-        message = emailSent
-            ? "Inquiry received and confirmation email sent."
-            : "Inquiry received successfully.",
+        message = "Inquiry received! Confirmation is on its way.",
         inquiry = record
     });
 });
