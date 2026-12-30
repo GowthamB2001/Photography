@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: gowtham-candy-photography
+    runtime: node
+    plan: free
+    rootDir: BackEnd
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"

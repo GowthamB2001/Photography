@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gowtham Candy Photography — Dark Editorial &amp; Cinema</title>
+  <meta
+    name="description"
+    content="Gowtham Candy Photography — 5+ years of moody black editorial, portrait, luxury wedding, street & commercial photography."
+  />
+
+  <!-- Fonts: Display (Syne), Editorial Serif (Instrument Serif), Body (Inter), EXIF Mono (JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Shutter preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="aperture-ring">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="preloader-label">
+        <span class="mono-tag">GOWTHAM CANDY</span>
+        <span class="preloader-count" id="preloaderCount">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom camera-focus cursor (desktop only) -->
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="reticle-corner tl"></span>
+    <span class="reticle-corner tr"></span>
+    <span class="reticle-corner bl"></span>
+    <span class="reticle-corner br"></span>
+    <span class="reticle-label" id="reticleLabel"></span>
+  </div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Floating Glassmorphism Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand magnetic" data-cursor="HOME">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">Gowtham Candy</span>
+        <span class="brand-sub mono-tag">PHOTOGRAPHY</span>
+      </span>
+    </a>
+
+    <nav class="nav-links glass-pill" aria-label="Primary navigation">
+      <a href="#bento" class="nav-link magnetic">Showcase</a>
+      <a href="#kinetic" class="nav-link magnetic">Craft</a>
+      <a href="#gallery" class="nav-link magnetic">Archive</a>
+      <a href="#experience" class="nav-link magnetic">Story</a>
+      <a href="#contact" class="nav-link magnetic">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-glass btn-sm magnetic" id="openBookingTop" data-cursor="BOOK">
+        <span class="btn-dot"></span>
+        <span>Book a Shoot</span>
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile glass drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav">
+      <a href="#bento" class="mobile-link">Showcase</a>
+      <a href="#kinetic" class="mobile-link">Craft</a>
+      <a href="#gallery" class="mobile-link">Archive</a>
+      <a href="#experience" class="mobile-link">Story</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <button class="btn-primary mobile-book-btn" id="openBookingMobile">Book a Session</button>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- ==================== 3D INTERACTIVE HERO ==================== -->
+    <section class="hero" id="hero">
+      <!-- Ambient glowing orbs -->
+      <div class="hero-glow glow-amber" aria-hidden="true"></div>
+      <div class="hero-glow glow-cool" aria-hidden="true"></div>
+      <!-- Bokeh particle canvas -->
+      <canvas class="bokeh-canvas" id="bokehCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero-grid container">
+        <!-- Left editorial copy -->
+        <div class="hero-copy">
+          <div class="eyebrow-glass reveal-up">
+            <span class="live-dot"></span>
+            <span class="mono-tag">5+ YEARS OF VISUAL STORYTELLING</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line reveal-mask">
+              <span>Shadows</span>
+            </span>
+            <span class="title-line reveal-mask delay-1">
+              <span class="italic-serif">carved in</span>
+            </span>
+            <span class="title-line reveal-mask delay-2">
+              <span class="outline-text">Light.</span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle reveal-up delay-3">
+            High-contrast editorial portraits, atmospheric weddings, and nocturnal cinema crafted by
+            <strong>Gowtham Candy Photography</strong>. Every frame metered for mood, depth, and stillness.
+          </p>
+
+          <div class="hero-cta-row reveal-up delay-4">
+            <button class="btn-primary magnetic shutter-trigger" id="heroBookBtn" data-cursor="SHOOT">
+              <span>Reserve Your Date</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <a href="#bento" class="btn-glass magnetic" data-cursor="VIEW">
+              <span>Explore Bento</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics reveal-up delay-5">
+            <div class="metric-item">
+              <span class="metric-val" data-count="5" data-suffix="+">0+</span>
+              <span class="metric-key mono-tag">YEARS EXP.</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val" data-count="320" data-suffix="+">0+</span>
+              <span class="metric-key mono-tag">STORIES</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val" data-count="48" data-suffix="K">0K</span>
+              <span class="metric-key mono-tag">FRAMES</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D interactive camera centerpiece -->
+        <div class="hero-stage" id="heroStage" aria-label="Interactive 3D camera showcase">
+          <div class="stage-tilt" id="stageTilt">
+            <!-- Deep halo ring -->
+            <div class="stage-ring ring-outer" aria-hidden="true"></div>
+            <div class="stage-ring ring-inner" aria-hidden="true"></div>
+
+            <!-- Main 3D glass camera card -->
+            <div class="hero-card glass-surface" data-cursor="DRAG / MOVE">
+              <div class="card-specular" id="cardSpecular" aria-hidden="true"></div>
+              <div class="camera-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1621945762389-d8012f045927?auto=format&fit=crop&w=1600&q=85"
+                  alt="Matte black full-frame mirrorless camera with 50mm f/1.2 prime lens"
+                  class="hero-camera-img"
+                  loading="eager"
+                />
+                <div class="lens-vignette" aria-hidden="true"></div>
+              </div>
+
+              <!-- Viewfinder corner ticks -->
+              <div class="vf-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+
+              <!-- Top HUD strip inside 3D card -->
+              <div class="hud-top">
+                <span class="hud-pill mono-tag">
+                  <span class="rec-dot"></span> RAW · 14-BIT
+                </span>
+                <span class="hud-pill mono-tag">f/1.2</span>
+              </div>
+
+              <!-- Bottom HUD strip inside 3D card -->
+              <div class="hud-bottom">
+                <div class="hud-exif">
+                  <span class="mono-tag">50MM</span>
+                  <span class="hud-sep">·</span>
+                  <span class="mono-tag">1/250S</span>
+                  <span class="hud-sep">·</span>
+                  <span class="mono-tag">ISO 400</span>
+                </div>
+                <span class="hud-focus mono-tag" id="hudAngle">ROT 00°</span>
+              </div>
+            </div>
+
+            <!-- Floating 3D glass depth chips -->
+            <div class="float-chip chip-exp glass-surface" aria-hidden="true">
+              <span class="chip-big">5+</span>
+              <div class="chip-meta">
+                <span class="chip-title">Years Behind</span>
+                <span class="chip-sub mono-tag">THE LENS</span>
+              </div>
+            </div>
+
+            <div class="float-chip chip-rating glass-surface" aria-hidden="true">
+              <div class="stars">★★★★★</div>
+              <span class="chip-sub mono-tag">4.9 / 5 CLIENT LOVE</span>
+            </div>
+
+            <div class="float-chip chip-gear glass-surface" aria-hidden="true">
+              <span class="mono-tag chip-accent">PRIMARY RIG</span>
+              <span class="chip-title">Full-Frame Cinema + Prime Glass</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <a href="#marquee" class="scroll-cue" aria-label="Scroll down">
+        <span class="mono-tag">SCROLL TO EXPLORE</span>
+        <span class="scroll-line"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ==================== KINETIC MARQUEE BAND ==================== -->
+    <section class="marquee-section" id="marquee" aria-label="Photography specialties">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>EDITORIAL PORTRAITS</span><span class="m-star">✦</span>
+          <span class="m-outline">LUXURY WEDDINGS</span><span class="m-star">✦</span>
+          <span>NOCTURNAL STREET</span><span class="m-star">✦</span>
+          <span class="m-outline">COMMERCIAL MACRO</span><span class="m-star">✦</span>
+          <span>COLOR GRADING</span><span class="m-star">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>EDITORIAL PORTRAITS</span><span class="m-star">✦</span>
+          <span class="m-outline">LUXURY WEDDINGS</span><span class="m-star">✦</span>
+          <span>NOCTURNAL STREET</span><span class="m-star">✦</span>
+          <span class="m-outline">COMMERCIAL MACRO</span><span class="m-star">✦</span>
+          <span>COLOR GRADING</span><span class="m-star">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO GRID SHOWCASE ==================== -->
+    <section class="section container" id="bento">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="mono-tag accent-tag">01 / CURATED BENTO</span>
+          <h2 class="section-title">
+            Selected <span class="italic-serif">Moods</span> &amp; Frames
+          </h2>
+        </div>
+        <p class="section-lead">
+          An asymmetric window into Gowtham Candy’s signature dark-toned visual language — pairing raw
+          human emotion with optical precision.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Bento 1: Large Featured Portrait -->
+        <article
+          class="bento-card bento-tall glass-surface tilt-card reveal-up"
+          data-category="portrait"
+          data-lightbox="https://images.unsplash.com/photo-1515138692129-197a2c608cfd?auto=format&fit=crop&w=1600&q=85"
+          data-title="Velvet Chiaroscuro"
+          data-exif="85mm · f/1.4 · 1/200s · ISO 160"
+          data-desc="Dramatic Rembrandt side-lighting carved against pure obsidian shadow for a high-fashion editorial series."
+          data-cursor="OPEN"
+        >
+          <img src="https://images.unsplash.com/photo-1515138692129-197a2c608cfd?auto=format&fit=crop&w=1400&q=85" alt="Moody chiaroscuro editorial portrait" loading="lazy" />
+          <div class="bento-overlay">
+            <div class="bento-top">
+              <span class="glass-badge mono-tag">PORTRAIT</span>
+              <span class="bento-index mono-tag">01</span>
+            </div>
+            <div class="bento-bottom">
+              <h3>Velvet Chiaroscuro</h3>
+              <p class="mono-tag">85MM · f/1.4 · ISO 160</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 2: 5+ Years Experience Stat Glass Card -->
+        <article class="bento-card bento-stat glass-surface reveal-up delay-1">
+          <div class="stat-glow" aria-hidden="true"></div>
+          <span class="mono-tag accent-tag">EXPERIENCE</span>
+          <div class="stat-giant">
+            <span data-count="5" data-suffix="+">0+</span>
+          </div>
+          <h3>Years of moody visual craft</h3>
+          <p>
+            Mastering available light, dark studio sculpture, and cinema-grade color science across
+            weddings, editorials, and brand campaigns.
+          </p>
+          <div class="stat-footer mono-tag">
+            <span>EST. 2021</span>
+            <span>·</span>
+            <span>WORLDWIDE</span>
+          </div>
+        </article>
+
+        <!-- Bento 3: Wedding Couple Wide -->
+        <article
+          class="bento-card bento-wide glass-surface tilt-card reveal-up delay-2"
+          data-category="wedding"
+          data-lightbox="https://images.unsplash.com/photo-1701027650719-26d223876edc?auto=format&fit=crop&w=1600&q=85"
+          data-title="Amber Dusk Vows"
+          data-exif="35mm · f/1.8 · 1/320s · ISO 800"
+          data-desc="Candlelit courtyard silhouettes enveloped in warm golden bokeh and deep architectural shadow."
+          data-cursor="OPEN"
+        >
+          <img src="https://images.unsplash.com/photo-1701027650719-26d223876edc?auto=format&fit=crop&w=1400&q=85" alt="Moody luxury candlelit wedding couple" loading="lazy" />
+          <div class="bento-overlay">
+            <div class="bento-top">
+              <span class="glass-badge mono-tag">WEDDING</span>
+              <span class="bento-index mono-tag">02</span>
+            </div>
+            <div class="bento-bottom">
+              <h3>Amber Dusk Vows</h3>
+              <p class="mono-tag">35MM · f/1.8 · ISO 800</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 4: Night Street -->
+        <article
+          class="bento-card bento-square glass-surface tilt-card reveal-up"
+          data-category="street"
+          data-lightbox="https://images.unsplash.com/photo-1646338586987-bad05b760720?auto=format&fit=crop&w=1600&q=85"
+          data-title="Rain on Tungsten"
+          data-exif="50mm · f/1.2 · 1/125s · ISO 1600"
+          data-desc="Nocturnal neo-noir reflection captured minutes after a monsoon downpour under amber streetlamps."
+          data-cursor="OPEN"
+        >
+          <img src="https://images.unsplash.com/photo-1646338586987-bad05b760720?auto=format&fit=crop&w=1400&q=85" alt="Moody night street reflection in rain" loading="lazy" />
+          <div class="bento-overlay">
+            <div class="bento-top">
+              <span class="glass-badge mono-tag">STREET</span>
+              <span class="bento-index mono-tag">03</span>
+            </div>
+            <div class="bento-bottom">
+              <h3>Rain on Tungsten</h3>
+              <p class="mono-tag">50MM · f/1.2 · ISO 1600</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 5: Macro Commercial -->
+        <article
+          class="bento-card bento-square glass-surface tilt-card reveal-up delay-1"
+          data-category="commercial"
+          data-lightbox="https://images.unsplash.com/photo-1526648856597-c2b6745ad7bd?auto=format&fit=crop&w=1600&q=85"
+          data-title="Obsidian Horology"
+          data-exif="90mm Macro · f/5.6 · 1/160s · ISO 100"
+          data-desc="Precision specular lighting over wet volcanic slate to highlight brushed steel and glass bevels."
+          data-cursor="OPEN"
+        >
+          <img src="https://images.unsplash.com/photo-1526648856597-c2b6745ad7bd?auto=format&fit=crop&w=1400&q=85" alt="Dark luxury macro mechanical watch photograph" loading="lazy" />
+          <div class="bento-overlay">
+            <div class="bento-top">
+              <span class="glass-badge mono-tag">MACRO</span>
+              <span class="bento-index mono-tag">04</span>
+            </div>
+            <div class="bento-bottom">
+              <h3>Obsidian Horology</h3>
+              <p class="mono-tag">90MM · f/5.6 · ISO 100</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 6: Gear / Signature Craft Card -->
+        <article class="bento-card bento-gear glass-surface reveal-up delay-2">
+          <div class="gear-header">
+            <span class="mono-tag accent-tag">IN THE BAG</span>
+            <span class="gear-dot"></span>
+          </div>
+          <h3>Optical Arsenal</h3>
+          <ul class="gear-list">
+            <li><span>Body</span><strong>Full-Frame Mirrorless Pro</strong></li>
+            <li><span>Portrait</span><strong>85mm f/1.4 Prime</strong></li>
+            <li><span>Cinema</span><strong>50mm f/1.2 Prime</strong></li>
+            <li><span>Story</span><strong>35mm f/1.8 Wide</strong></li>
+            <li><span>Macro</span><strong>90mm f/2.8 G Macro</strong></li>
+          </ul>
+          <div class="gear-footer mono-tag">COLOR-CALIBRATED · 16-BIT RAW WORKFLOW</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== KINETIC TYPOGRAPHY STATEMENT ==================== -->
+    <section class="kinetic-section" id="kinetic" aria-label="Brand statement">
+      <div class="kinetic-inner">
+        <div class="kinetic-line" data-direction="left">
+          <span>MOMENTS</span>
+          <span class="italic-serif accent-serif">dissolve</span>
+          <span class="outline-text">LIGHT</span>
+        </div>
+        <div class="kinetic-line" data-direction="right">
+          <span class="outline-text">REMAINS</span>
+          <span class="italic-serif accent-serif">eternally</span>
+          <span>RAW</span>
+        </div>
+        <div class="kinetic-line" data-direction="left">
+          <span>GOWTHAM</span>
+          <span class="italic-serif accent-serif">candy</span>
+          <span class="outline-text">STUDIO</span>
+        </div>
+      </div>
+
+      <div class="container kinetic-caption glass-surface reveal-up">
+        <span class="mono-tag accent-tag">THE PHILOSOPHY</span>
+        <p>
+          Darkness is not the absence of light — it is the canvas that gives every highlight its weight.
+          For over <strong>five years</strong>, Gowtham Candy Photography has sculpted intimate shadows,
+          warm highlights, and honest emotion into timeless gallery prints.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FILTERABLE ARCHIVE GALLERY ==================== -->
+    <section class="section container" id="gallery">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="mono-tag accent-tag">02 / VISUAL ARCHIVE</span>
+          <h2 class="section-title">
+            The Darkroom <span class="italic-serif">Collection</span>
+          </h2>
+        </div>
+
+        <!-- Sliding glass filter tabs -->
+        <div class="filter-tabs glass-surface" id="filterTabs" role="tablist" aria-label="Filter photographs">
+          <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="portrait" role="tab" aria-selected="false">Portrait</button>
+          <button class="filter-btn" data-filter="wedding" role="tab" aria-selected="false">Wedding</button>
+          <button class="filter-btn" data-filter="street" role="tab" aria-selected="false">Street</button>
+          <button class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Macro</button>
+        </div>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid">
+        <figure
+          class="archive-item glass-surface tilt-card reveal-up"
+          data-category="portrait"
+          data-lightbox="https://images.unsplash.com/photo-1515138692129-197a2c608cfd?auto=format&fit=crop&w=1600&q=85"
+          data-title="Velvet Chiaroscuro"
+          data-exif="85mm · f/1.4 · 1/200s · ISO 160"
+          data-desc="Editorial portrait lit with a single diffused softbox against charcoal velvet."
+          data-cursor="ZOOM"
+        >
+          <img src="https://images.unsplash.com/photo-1515138692129-197a2c608cfd?auto=format&fit=crop&w=1200&q=85" alt="Editorial portrait in moody lighting" loading="lazy" />
+          <figcaption>
+            <div>
+              <strong>Velvet Chiaroscuro</strong>
+              <span class="mono-tag">PORTRAIT · 85MM</span>
+            </div>
+            <span class="zoom-icon">+</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="archive-item glass-surface tilt-card reveal-up delay-1"
+          data-category="wedding"
+          data-lightbox="https://images.unsplash.com/photo-1701027650719-26d223876edc?auto=format&fit=crop&w=1600&q=85"
+          data-title="Amber Dusk Vows"
+          data-exif="35mm · f/1.8 · 1/320s · ISO 800"
+          data-desc="Twilight wedding ceremony framed with warm courtyard bokeh."
+          data-cursor="ZOOM"
+        >
+          <img src="https://images.unsplash.com/photo-1701027650719-26d223876edc?auto=format&fit=crop&w=1200&q=85" alt="Indian wedding couple at dusk" loading="lazy" />
+          <figcaption>
+            <div>
+              <strong>Amber Dusk Vows</strong>
+              <span class="mono-tag">WEDDING · 35MM</span>
+            </div>
+            <span class="zoom-icon">+</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="archive-item glass-surface tilt-card reveal-up delay-2"
+          data-category="street"
+          data-lightbox="https://images.unsplash.com/photo-1646338586987-bad05b760720?auto=format&fit=crop&w=1600&q=85"
+          data-title="Rain on Tungsten"
+          data-exif="50mm · f/1.2 · 1/125s · ISO 1600"
+          data-desc="Late-night street reflection rendered with rich blacks and warm halation."
+          data-cursor="ZOOM"
+        >
+          <img src="https://images.unsplash.com/photo-1646338586987-bad05b760720?auto=format&fit=crop&w=1200&q=85" alt="Rainy night street reflection" loading="lazy" />
+          <figcaption>
+            <div>
+              <strong>Rain on Tungsten</strong>
+              <span class="mono-tag">STREET · 50MM</span>
+            </div>
+            <span class="zoom-icon">+</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="archive-item glass-surface tilt-card reveal-up"
+          data-category="commercial"
+          data-lightbox="https://images.unsplash.com/photo-1526648856597-c2b6745ad7bd?auto=format&fit=crop&w=1600&q=85"
+          data-title="Obsidian Horology"
+          data-exif="90mm · f/5.6 · 1/160s · ISO 100"
+          data-desc="Luxury commercial watch study captured on wet dark slate."
+          data-cursor="ZOOM"
+        >
+          <img src="https://images.unsplash.com/photo-1526648856597-c2b6745ad7bd?auto=format&fit=crop&w=1200&q=85" alt="Macro watch on black slate" loading="lazy" />
+          <figcaption>
+            <div>
+              <strong>Obsidian Horology</strong>
+              <span class="mono-tag">MACRO · 90MM</span>
+            </div>
+            <span class="zoom-icon">+</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="archive-item glass-surface tilt-card reveal-up delay-1"
+          data-category="portrait"
+          data-lightbox="https://images.unsplash.com/photo-1497316730643-415fac54a2af?auto=format&fit=crop&w=1600&q=85"
+          data-title="Behind the Viewfinder"
+          data-exif="35mm · f/1.4 · 1/250s · ISO 640"
+          data-desc="Self-portrait silhouette inside the darkroom studio during lighting tests."
+          data-cursor="ZOOM"
+        >
+          <img src="https://images.unsplash.com/photo-1497316730643-415fac54a2af?auto=format&fit=crop&w=1200&q=85" alt="Photographer silhouette in studio haze" loading="lazy" />
+          <figcaption>
+            <div>
+              <strong>Behind the Viewfinder</strong>
+              <span class="mono-tag">STUDIO · 35MM</span>
+            </div>
+            <span class="zoom-icon">+</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="archive-item glass-surface tilt-card reveal-up delay-2"
+          data-category="commercial"
+          data-lightbox="https://images.unsplash.com/photo-1621945762389-d8012f045927?auto=format&fit=crop&w=1600&q=85"
+          data-title="Instrument of Light"
+          data-exif="50mm · f/4.0 · 1/125s · ISO 100"
+          data-desc="Studio hero study of matte-black camera hardware and multi-coated glass."
+          data-cursor="ZOOM"
+        >
+          <img src="https://images.unsplash.com/photo-1621945762389-d8012f045927?auto=format&fit=crop&w=1200&q=85" alt="Studio photograph of black mirrorless camera" loading="lazy" />
+          <figcaption>
+            <div>
+              <strong>Instrument of Light</strong>
+              <span class="mono-tag">HARDWARE · 50MM</span>
+            </div>
+            <span class="zoom-icon">+</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & STORY ==================== -->
+    <section class="section container" id="experience">
+      <div class="story-grid">
+        <div
+          class="story-media glass-surface reveal-up tilt-card moody-portrait-wrap"
+          data-lightbox="assets/founder-gowtham.jpg"
+          data-title="Gowtham Candy — Founder & Lead Photographer"
+          data-exif="85mm · f/1.8 · 1/200s · ISO 200"
+          data-desc="Founder portrait of Gowtham Candy graded in our signature dark obsidian moody aesthetic."
+          data-cursor="OPEN"
+        >
+          <img
+            src="assets/founder-gowtham.jpg"
+            alt="Gowtham Candy founder portrait in black suit"
+            class="moody-portrait-img"
+            loading="lazy"
+          />
+          <div class="moody-vignette" aria-hidden="true"></div>
+          <div class="story-badge glass-surface">
+            <span class="mono-tag accent-tag">FOUNDER &amp; LEAD</span>
+            <strong>Gowtham Candy</strong>
+            <span class="mono-tag">5+ YEARS · FULL-FRAME CINEMA</span>
+          </div>
+        </div>
+
+        <div class="story-content">
+          <span class="mono-tag accent-tag reveal-up">03 / THE JOURNEY</span>
+          <h2 class="section-title reveal-up delay-1">
+            Five Years of <span class="italic-serif">Chasing</span> Quiet Magic
+          </h2>
+          <p class="story-text reveal-up delay-2">
+            What began with a single manual prime lens and midnight street walks evolved into a boutique
+            photography house known for unmistakable dark cinema aesthetics. From intimate luxury weddings
+            to editorial portraits and commercial product campaigns, every commission receives bespoke
+            lighting, art direction, and hand-crafted color grading.
+          </p>
+
+          <div class="services-bento reveal-up delay-3">
+            <div class="service-card glass-surface">
+              <span class="service-num mono-tag">01</span>
+              <h3>Editorial Portraits</h3>
+              <p>Studio chiaroscuro, creative fashion, artist press kits &amp; monochrome series.</p>
+            </div>
+            <div class="service-card glass-surface">
+              <span class="service-num mono-tag">02</span>
+              <h3>Moody Weddings</h3>
+              <p>Documentary-luxury coverage infused with cinematic amber &amp; shadow tones.</p>
+            </div>
+            <div class="service-card glass-surface">
+              <span class="service-num mono-tag">03</span>
+              <h3>Brand &amp; Macro</h3>
+              <p>High-contrast product storytelling for watches, fragrances, and craft labels.</p>
+            </div>
+            <div class="service-card glass-surface">
+              <span class="service-num mono-tag">04</span>
+              <h3>Post &amp; Grading</h3>
+              <p>16-bit raw retouching, custom film emulation &amp; museum-grade print prep.</p>
+            </div>
+          </div>
+
+          <div class="testimonial glass-surface reveal-up delay-4">
+            <p class="quote-text">
+              “Gowtham didn’t just take photographs — he captured the exact silence, warmth, and energy of
+              our evening. Every single frame looks like a cinema still.”
+            </p>
+            <div class="quote-author">
+              <span class="author-avatar" aria-hidden="true">AR</span>
+              <div>
+                <strong>Ananya &amp; Rohan</strong>
+                <span class="mono-tag">WEDDING COMMISSION · 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT CTA ==================== -->
+    <section class="section container" id="contact">
+      <div class="cta-panel glass-surface reveal-up">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <span class="mono-tag accent-tag">04 / BOOKING 2027</span>
+        <h2 class="cta-title">
+          Let’s Frame Something <span class="italic-serif">Unforgettable.</span>
+        </h2>
+        <p class="cta-sub">
+          Limited commissions open each season to ensure every project gets full creative direction and
+          custom darkroom grading.
+        </p>
+
+        <div class="cta-actions">
+          <button class="btn-primary magnetic shutter-trigger" id="ctaBookBtn" data-cursor="INQUIRE">
+            <span>Start a Commission</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button class="btn-glass magnetic" id="copyEmailBtn" data-email="hello@gowthamcandy.com" data-cursor="COPY">
+            <span>hello@gowthamcandy.com</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer container">
+    <div class="footer-top">
+      <div>
+        <div class="brand-name footer-brand">Gowtham Candy Photography</div>
+        <p class="mono-tag footer-sub">DARK EDITORIAL · PORTRAIT · WEDDING · COMMERCIAL</p>
+      </div>
+      <div class="footer-links mono-tag">
+        <a href="#top" class="magnetic">TOP</a>
+        <a href="#bento" class="magnetic">BENTO</a>
+        <a href="#gallery" class="magnetic">ARCHIVE</a>
+        <a href="#experience" class="magnetic">STORY</a>
+      </div>
+    </div>
+    <div class="footer-bottom mono-tag">
+      <span>© <span id="yearNow"></span> GOWTHAM CANDY PHOTOGRAPHY. ALL RIGHTS RESERVED.</span>
+      <span>CRAFTED FOR SHADOW &amp; LIGHT</span>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content glass-surface">
+      <button class="modal-close" id="lightboxClose" aria-label="Close viewer">×</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <span class="mono-tag accent-tag" id="lightboxExif"></span>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button class="btn-glass btn-icon" id="lightboxPrev" aria-label="Previous image">←</button>
+          <button class="btn-glass btn-icon" id="lightboxNext" aria-label="Next image">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GLASS BOOKING MODAL ==================== -->
+  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book a photography session">
+    <div class="booking-backdrop" id="bookingBackdrop"></div>
+    <div class="booking-card glass-surface">
+      <button class="modal-close" id="bookingClose" aria-label="Close booking form">×</button>
+      <span class="mono-tag accent-tag">COMMISSION INQUIRY</span>
+      <h3>Reserve Your Session</h3>
+      <p class="booking-sub">Share a few details — Gowtham replies personally within 24 hours.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-row">
+          <label>
+            <span class="mono-tag">YOUR NAME</span>
+            <input type="text" name="name" placeholder="Arjun Menon" required />
+          </label>
+          <label>
+            <span class="mono-tag">EMAIL ADDRESS</span>
+            <input type="email" name="email" placeholder="arjun@example.com" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span class="mono-tag">SESSION TYPE</span>
+            <select name="type">
+              <option value="Editorial Portrait">Editorial Portrait</option>
+              <option value="Luxury Wedding">Luxury Wedding</option>
+              <option value="Brand & Macro">Brand &amp; Macro</option>
+              <option value="Street / Creative">Street / Creative</option>
+            </select>
+          </label>
+          <label>
+            <span class="mono-tag">PREFERRED DATE</span>
+            <input type="date" name="date" />
+          </label>
+        </div>
+
+        <label class="full-width">
+          <span class="mono-tag">VISION &amp; NOTES</span>
+          <textarea name="notes" rows="3" placeholder="Tell me about the mood, location, or story you envision..."></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary full-btn shutter-trigger">
+          <span>Send Inquiry</span>
+        </button>
+      </form>
+
+      <div class="booking-success" id="bookingSuccess" hidden>
+        <div class="success-icon">✓</div>
+        <h4>Inquiry Received</h4>
+        <p>Thank you for reaching out to Gowtham Candy Photography. Expect a personal reply shortly.</p>
+        <button class="btn-glass" id="bookingDoneBtn">Back to Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Camera shutter flash micro-interaction overlay -->
+  <div class="shutter-flash" id="shutterFlash" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
