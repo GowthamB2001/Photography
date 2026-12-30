@@ -1975,20 +1975,17 @@ textarea:focus {
     -webkit-line-clamp: unset;
   }
 
-  /* Mobile Filter Tabs: single-row scrollable pills with exact active state */
+  /* Mobile Filter Tabs: all 5 tabs fit cleanly on one row with zero clipping */
   .filter-tabs {
     width: 100%;
     max-width: 100%;
+    display: flex;
     flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 5px;
-    gap: 6px;
-  }
-
-  .filter-tabs::-webkit-scrollbar {
-    display: none;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 4px;
+    gap: 2px;
   }
 
   .filter-indicator {
@@ -1996,10 +1993,12 @@ textarea:focus {
   }
 
   .filter-btn {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
     white-space: nowrap;
-    padding: 9px 16px;
-    font-size: 0.78rem;
+    text-align: center;
+    padding: 9px 6px;
+    font-size: clamp(0.68rem, 3vw, 0.78rem);
   }
 
   .filter-btn.active {
