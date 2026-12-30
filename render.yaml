@@ -1,15 +1,13 @@
 services:
   - type: web
     name: gowtham-candy-photography
-    runtime: node
+    env: docker
     plan: free
-    rootDir: BackEnd
-    buildCommand: npm install
-    startCommand: npm start
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
       - key: ADMIN_TOKEN
         generateValue: true
       - key: CORS_ORIGIN

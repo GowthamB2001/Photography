@@ -1,8 +1,17 @@
+# Node / React
 node_modules/
+FrontEnd/node_modules/
+FrontEnd/dist/
 .env
-BackEnd/node_modules/
-BackEnd/.env
-BackEnd/data/inquiries.json
+FrontEnd/.env
+
+# .NET Core
+BackEnd/bin/
+BackEnd/obj/
+BackEnd/Data/inquiries.json
+BackEnd/wwwroot/
+
+# OS / Logs
 *.log
 .DS_Store
 Thumbs.db
