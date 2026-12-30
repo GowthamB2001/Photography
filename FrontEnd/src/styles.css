@@ -1590,6 +1590,13 @@ body.ready .title-line > span {
   font-size: 0.62rem;
 }
 
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
 .footer-links {
   display: flex;
   gap: 22px;
@@ -1597,6 +1604,30 @@ body.ready .title-line > span {
 
 .footer-links a:hover {
   color: var(--accent-bright);
+}
+
+.whatsapp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.36);
+  color: #6ee79c;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.28s var(--ease-out), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.whatsapp-pill:hover {
+  background: rgba(37, 211, 102, 0.22);
+  border-color: rgba(37, 211, 102, 0.65);
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.22);
+  transform: translateY(-2px);
 }
 
 .footer-bottom {
